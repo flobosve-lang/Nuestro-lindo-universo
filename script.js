@@ -6,32 +6,32 @@ const texto = document.getElementById("texto");
 
 const mensajes = [
   {
-    titulo: "Mi estrella favorita ⭐",
-    texto: "Entre millones de personas, tuve la suerte de encontrarte."
+    titulo: "Mi niñita preciosa ❤",
+    texto: "Mi amor, me crea o no, usted es la niña mas hermosa de todo el universo, amo todas y cada una de sus cualidades mi vida, eres perfectamente especial y hermosa."
   },
   {
-    titulo: "Tu sonrisa 💗",
-    texto: "Tienes una forma especial de hacer más bonitos mis días."
+    titulo: "Mi pequeña loquilla 😜",
+    texto: "Mi amor, eres la niña mas divertida del mundo, realmente eres muy graciosa amor y me divierten bastante tus locuras :) amo cuando eres tu misma y muestras ese lado tan especial de ti que me saca sonrisas tan bellas."
   },
   {
-    titulo: "Un recuerdo",
-    texto: "Cada momento contigo es algo que quiero guardar para siempre."
+    titulo: "Momentos especiales 💖",
+    texto: "Mi vida, contigo cada momento se puede volver facilmente el mejor momento de mi vida, por el momento no podremos superar el momento en el que te pedi ser mi novia, si queremls superarlo, aun necesito que llegue el momento en el que te pida matrimonio mi amor."
   },
   {
-    titulo: "Mi inspiración",
-    texto: "Eres la inspiración de muchos de los versos que escribo."
+    titulo: "Mi inspiración 🥰",
+    texto: "Quien diria que una niña podria hacerme una persona tan linda y amigable :) solo con usted si mi amor? nadie mas merece ser tratado como mi pequeñita linda que la amo tanto y cada dia me demuestra el por que debo ser mejor para ella."
   },
   {
-    titulo: "Nuestro futuro 🌙",
-    texto: "Espero que nos queden muchísimas historias por vivir."
+    titulo: "El pasar del tiempo 🌙",
+    texto: "Aun nos faltan muchas cosas mi amor, vernos, el primer beso, casarmos, tener hijos y muchisimas cosas mas mi amor, pero lo unico que se, es que quiero vivir esas cosas solo contigo y con nadie mas, ya que no podria entregarle todo mi amor a alguien que no sea usted mi amada."
   },
   {
-    titulo: "Mi promesa",
-    texto: "Quiero seguir cuidando y valorando lo bonito que estamos construyendo."
+    titulo: "Promesa 💝",
+    texto: "Quiero prometerte algo mi amor, siempre te tratarte de buena forma y te amare sin importar que tengamos problemas o por lo que sea que estemos pasando, ya que tu me enseñaste a ser mas linda persona y mereces un buen trato mi vida."
   },
   {
     titulo: "Mi pequeñita ❤️",
-    texto: "De todos los universos posibles, elegiría compartir este contigo."
+    texto: "Dicen que hay un sin fin de universos y realidades, no estoy seguro de que sea asi, pero de lo que estoy completamente seguro, es que quiero amarte en todos esos universos y realidades de una forma especial, por que eres la niña mas tierna del mundo."
   }
 ];
 
