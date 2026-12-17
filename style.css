@@ -24,32 +24,47 @@ h1 {
 .subtitulo {
   color: #d8c9ff;
   padding: 0 20px;
+  line-height: 1.6;
 }
 
 #cielo {
   position: relative;
   width: 100%;
   height: 55vh;
-  min-height: 320px;
+  min-height: 360px;
   overflow: hidden;
 }
 
 .estrella {
   position: absolute;
-  display: block;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.estrella::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: #fff4c7;
   box-shadow: 0 0 12px 4px #c6a5ff;
   animation: brillo 2s infinite alternate;
-  cursor: pointer;
-  z-index: 1;
-  padding: 0;
 }
 
 .estrella:focus-visible {
   outline: 2px solid white;
-  outline-offset: 5px;
+  outline-offset: 3px;
 }
 
 @keyframes brillo {
@@ -57,9 +72,10 @@ h1 {
     opacity: 0.5;
     transform: scale(0.85);
   }
+
   to {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.3);
   }
 }
 
@@ -85,25 +101,34 @@ h1 {
 }
 
 .carta {
+  position: relative;
   background: #202044;
   border: 1px solid #c9a5ff;
   border-radius: 20px;
-  padding: 30px;
+  padding: 30px 24px;
   width: 100%;
   max-width: 350px;
+  max-height: 80vh;
+  overflow-y: auto;
   box-shadow: 0 0 30px #a77aff66;
+  text-align: center;
 }
 
 .carta h2 {
   color: #f5d5ff;
+  margin-top: 15px;
 }
 
 .carta p {
   line-height: 1.7;
+  color: white;
+  overflow-wrap: break-word;
 }
 
 #cerrar {
-  float: right;
+  position: absolute;
+  top: 10px;
+  right: 14px;
   background: none;
   border: none;
   color: white;
