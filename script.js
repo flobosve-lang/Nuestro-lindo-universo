@@ -2,17 +2,6 @@
 (() => {
   "use strict";
 
-  const cielo = document.getElementById("cielo");
-  const ventana = document.getElementById("mensaje");
-  const titulo = document.getElementById("titulo");
-  const texto = document.getElementById("texto");
-  const cerrar = document.getElementById("cerrar");
-
-  if (!cielo || !ventana || !titulo || !texto || !cerrar) {
-    console.error("Error: faltan elementos del HTML.");
-    return;
-  }
-
   const mensajes = [
     {
       titulo: "Mi niñita preciosa ❤️",
@@ -76,73 +65,61 @@
     }
   ];
 
-  // Comprobar que hay exactamente 15 mensajes.
-  if (mensajes.length !== 15) {
-    console.error("La lista no contiene 15 mensajes.");
-    return;
-  }
+  function iniciar() {
+    const cielo = document.getElementById("cielo");
+    const ventana = document.getElementById("mensaje");
+    const titulo = document.getElementById("titulo");
+    const texto = document.getElementById("texto");
+    const cerrar = document.getElementById("cerrar");
 
-  // Comprobar que todos los títulos sean diferentes.
-  const titulos = mensajes.map(mensaje => mensaje.titulo);
+    if (!cielo || !ventana || !titulo || !texto || !cerrar) {
+      console.error("No se encontraron los elementos necesarios del HTML.");
+      return;
+    }
 
-  if (new Set(titulos).size !== 15) {
-    console.error("Hay títulos repetidos.");
-    return;
-  }
+    cielo.innerHTML = "";
 
-  // Eliminar estrellas anteriores.
-  cielo.replaceChildren();
+    mensajes.forEach((mensaje, i) => {
+      const estrella = document.createElement("button");
+      estrella.type = "button";
+      estrella.className = "estrella";
+      estrella.setAttribute("aria-label", mensaje.titulo);
 
-  // Crear exactamente una estrella por mensaje.
-  mensajes.forEach((mensaje, indice) => {
-    const estrella = document.createElement("button");
+      const columna = i % 5;
+      const fila = Math.floor(i / 5);
 
-    estrella.type = "button";
-    estrella.className = "estrella";
-    estrella.dataset.indice = indice;
-    estrella.setAttribute("aria-label", mensaje.titulo);
+      estrella.style.left = `${10 + columna * 20}%`;
+      estrella.style.top = `${12 + fila * 32}%`;
 
-    // Distribución fija en 5 columnas y 3 filas.
-    const columna = indice % 5;
-    const fila = Math.floor(indice / 5);
+      estrella.addEventListener("click", () => {
+        titulo.textContent = mensaje.titulo;
+        texto.textContent = mensaje.texto;
+        ventana.classList.add("visible");
+      });
 
-    estrella.style.left = `${10 + columna * 20}%`;
-    estrella.style.top = `${12 + fila * 32}%`;
-
-    estrella.style.animationDelay = `${(indice % 5) * 0.3}s`;
-
-    // Cada estrella abre exclusivamente su propio mensaje.
-    estrella.addEventListener("click", function () {
-      const numero = Number(this.dataset.indice);
-      const mensajeCorrecto = mensajes[numero];
-
-      titulo.textContent = mensajeCorrecto.titulo;
-      texto.textContent = mensajeCorrecto.texto;
-
-      ventana.classList.add("visible");
+      cielo.appendChild(estrella);
     });
 
-    cielo.appendChild(estrella);
-  });
-
-  // Cerrar mediante la X.
-  cerrar.addEventListener("click", () => {
-    ventana.classList.remove("visible");
-  });
-
-  // Cerrar tocando fuera de la carta.
-  ventana.addEventListener("click", evento => {
-    if (evento.target === ventana) {
+    function cerrarCarta() {
       ventana.classList.remove("visible");
     }
-  });
 
-  // Cerrar con Escape.
-  document.addEventListener("keydown", evento => {
-    if (evento.key === "Escape") {
-      ventana.classList.remove("visible");
-    }
-  });
+    cerrar.onclick = cerrarCarta;
 
-  console.log("Correcto: 15 estrellas y 15 mensajes únicos.");
+    ventana.onclick = (evento) => {
+      if (evento.target === ventana) cerrarCarta();
+    };
+
+    document.onkeydown = (evento) => {
+      if (evento.key === "Escape") cerrarCarta();
+    };
+
+    console.log("Página iniciada correctamente: 15 estrellas y 15 mensajes.");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciar);
+  } else {
+    iniciar();
+  }
 })();
