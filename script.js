@@ -27,7 +27,7 @@ const mensajes = [
   },
   {
     titulo: "Promesa 💝",
-    texto: "Quiero prometerte algo, mi amor: siempre trataré de buena forma y te amaré sin importar que tengamos problemas o por lo que sea que estemos pasando, ya que tú me enseñaste a ser una mejor persona y mereces un buen trato, mi vida."
+    texto: "Quiero prometerte algo, mi amor: siempre te trataré de buena forma y te amaré sin importar que tengamos problemas o por lo que sea que estemos pasando, ya que tú me enseñaste a ser una mejor persona y mereces un buen trato, mi vida."
   },
   {
     titulo: "Mi pequeñita ❤️",
@@ -67,17 +67,8 @@ const mensajes = [
   }
 ];
 
-// Mezclar los mensajes para asignarlos sin repetir.
-const mensajesMezclados = [...mensajes];
-
-for (let i = mensajesMezclados.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [mensajesMezclados[i], mensajesMezclados[j]] =
-    [mensajesMezclados[j], mensajesMezclados[i]];
-}
-
-// Crear las 15 estrellas.
-for (let i = 0; i < 15; i++) {
+// Crear exactamente 15 estrellas, una por cada mensaje.
+for (let i = 0; i < mensajes.length; i++) {
   const estrella = document.createElement("button");
 
   estrella.className = "estrella";
@@ -91,8 +82,9 @@ for (let i = 0; i < 15; i++) {
   estrella.style.top = Math.random() * 90 + "%";
   estrella.style.animationDelay = Math.random() * 2 + "s";
 
+  // Cada estrella tiene su mensaje correspondiente.
   estrella.addEventListener("click", () => {
-    const mensaje = mensajesMezclados[i];
+    const mensaje = mensajes[i];
 
     titulo.textContent = mensaje.titulo;
     texto.textContent = mensaje.texto;
@@ -103,10 +95,12 @@ for (let i = 0; i < 15; i++) {
   cielo.appendChild(estrella);
 }
 
+// Cerrar el mensaje.
 document.getElementById("cerrar").addEventListener("click", () => {
   ventana.classList.remove("visible");
 });
 
+// Cerrar al tocar fuera de la carta.
 ventana.addEventListener("click", (evento) => {
   if (evento.target === ventana) {
     ventana.classList.remove("visible");
