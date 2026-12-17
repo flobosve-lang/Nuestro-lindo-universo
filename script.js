@@ -31,7 +31,8 @@ const mensajes = [
   {
     titulo: "Mi pequeñita ❤️",
     texto: "Dicen que hay un sin fin de universos y realidades, no estoy seguro de que sea asi, pero de lo que estoy completamente seguro, es que quiero amarte en todos esos universos y realidades de una forma especial, por que eres la niña mas tierna del mundo."
-  },{
+  },
+  {
   titulo: "Carita hermosa 😍",
   texto: "Eres increiblemente hermosa amor, todo de tu cara es completamente arte puro bebe, realmente me parece que tu belleza es indescriptible, a ese nivel exorbitante esta mi amor, siempre que prendo mi celu, me quedo viendo un rato tu hermosa cara en mi fondo de pantalla antes de nada, es que eres increiblemente hermosa amor."
 },
@@ -54,7 +55,8 @@ const mensajes = [
 {
   titulo: "Mi dia a dia 🌷",
   texto: "No se en que momento formaste parte de cada dia de mi vida, pero quiero que siga siendo asi por siempre, por ti, cada dia suena mucho mas lindo y divertido fuera de lo monotonos que eran sin mi pequeña Ita."
-},{
+},
+{
   titulo: "Una familia contigo 😸",
   texto: "Algo que necesito en mi dia a dia, es ya tener a nuestros hermosos hijos, un hijo y una hija, y si gustas tener mas, quiero compartir con ellos y vestirlos junto a ti, y ser el mejor padre del mundo para ellos, asi como un increible esposo para mi querida esposa, te amo y solo quiero formar este vinculo contigo."
 }, 
