@@ -4,6 +4,9 @@ const ventana = document.getElementById("mensaje");
 const titulo = document.getElementById("titulo");
 const texto = document.getElementById("texto");
 
+// Limpiar el cielo para evitar estrellas duplicadas.
+cielo.innerHTML = "";
+
 const mensajes = [
   {
     titulo: "Mi niñita preciosa ❤️",
@@ -67,7 +70,7 @@ const mensajes = [
   }
 ];
 
-// Crear exactamente 15 estrellas, una por cada mensaje.
+// Crear una estrella por cada mensaje.
 for (let i = 0; i < mensajes.length; i++) {
   const estrella = document.createElement("button");
 
@@ -82,7 +85,7 @@ for (let i = 0; i < mensajes.length; i++) {
   estrella.style.top = Math.random() * 90 + "%";
   estrella.style.animationDelay = Math.random() * 2 + "s";
 
-  // Cada estrella tiene su mensaje correspondiente.
+  // Asignar un mensaje único a cada estrella.
   estrella.addEventListener("click", () => {
     const mensaje = mensajes[i];
 
